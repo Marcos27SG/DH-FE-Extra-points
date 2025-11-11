@@ -1,0 +1,71 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles//mixins' as *;
+
+.priority-filter {
+  display: flex;
+  gap: $space-2;
+  align-items: center;
+}
+
+.priority-filter__btn {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: $space-2 $space-4;
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $color-muted;
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background: $color-surface;
+    border-color: $color-gray-light;
+  }
+}
+
+.priority-filter__btn--active {
+  background: $color-primary;
+  border-color: $color-primary;
+  color: white;
+
+  &.priority-filter__btn--high {
+    background: $color-danger;
+    border-color: $color-danger;
+  }
+
+  &.priority-filter__btn--medium {
+    background: $color-warning;
+    border-color: $color-warning;
+  }
+
+  &.priority-filter__btn--low {
+    background: $color-primary;
+    border-color: $color-primary;
+  }
+}
+
+.priority-filter__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.priority-filter__dot--high {
+  background: $color-danger;
+}
+
+.priority-filter__dot--medium {
+  background: $color-warning;
+}
+
+.priority-filter__dot--low {
+  background: $color-primary;
+}
+
+.priority-filter__btn--active .priority-filter__dot {
+  background: white;
+}

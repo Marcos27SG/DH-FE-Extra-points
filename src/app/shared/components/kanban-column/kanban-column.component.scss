@@ -1,0 +1,93 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles//mixins' as *;
+
+.kanban-column {
+  background: $color-surface;
+  border-radius: $radius-lg;
+  padding: $space-4;
+  min-width: 18.75rem;
+  max-width: 21.875rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.kanban-column__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $space-4;
+}
+
+.kanban-column__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: $color-text;
+  margin: 0;
+}
+
+.kanban-column__count {
+  background: $color-border;
+  color: $color-muted;
+  padding: 0.125rem $space-2;
+  border-radius: $radius-lg;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.kanban-column__content {
+  flex: 1;
+  min-height: 25rem;
+  overflow-y: auto;
+  @include scroll-light;
+
+  &::-webkit-scrollbar {
+    width: 0.375rem;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $color-gray-light;
+    border-radius: $radius-sm;
+    
+    &:hover {
+      background: darken($color-gray-light, 10%);
+    }
+  }
+}
+
+.kanban-column__add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  width: 100%;
+  padding: $space-2;
+  background: transparent;
+  border: none;
+  border-radius: $radius-md;
+  color: $color-muted;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: $transition-base;
+  margin-top: $space-2;
+
+  &:hover {
+    background: $color-border;
+  }
+}
+
+.cdk-drag-preview {
+  opacity: 0.8;
+  box-shadow: 0 0.3125rem 0.9375rem rgba(0, 0, 0, 0.3);
+}
+.cdk-drag-animating {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.cdk-drop-list-dragging .cdk-drag {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}

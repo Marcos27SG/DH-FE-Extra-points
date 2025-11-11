@@ -1,0 +1,38 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles//mixins' as *;
+
+.task-search {
+  position: relative;
+  width: 20rem;
+}
+
+.task-search__icon {
+  position: absolute;
+  left: $space-3;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $color-muted;
+  pointer-events: none;
+}
+
+.task-search__input {
+  width: 100%;
+  padding: $space-2 $space-3 $space-2 2.5rem;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  font-size: 0.875rem;
+  color: $color-text;
+  background: $color-bg;
+  transition: $transition-base;
+  font-family: inherit;
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    box-shadow: 0 0 0 0.1875rem rgba($color-primary, 0.1);
+  }
+
+  &::placeholder {
+    color: $color-muted;
+  }
+}

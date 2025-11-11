@@ -1,0 +1,102 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.dashboard {
+  max-width: 87.5rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem; 
+  background: $color-bg;
+  min-height: 100vh;
+}
+
+.dashboard__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem; 
+}
+
+.dashboard__header-left {
+  flex: 1;
+}
+
+.dashboard__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: $color-text;
+  margin: 0 0 $space-1 0;
+}
+
+.dashboard__subtitle {
+  font-size: 0.875rem;
+  color: $color-muted;
+  margin: 0;
+}
+
+.dashboard__header-right {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.dashboard__notification-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: $radius-md;
+  border: 1px solid $color-border;
+  background: $color-bg;
+  @include flex-center;
+  cursor: pointer;
+  transition: $transition-base;
+  color: $color-muted;
+
+  &:hover {
+    background: $color-surface;
+  }
+}
+
+.dashboard__new-task-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: $space-2 $space-5;
+  background: $color-primary;
+  color: white;
+  border: none;
+  border-radius: $radius-md;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    background: darken($color-primary, 10%);
+  }
+}
+
+.dashboard__kanban {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  @include scroll-light;
+
+  // Override scrollbar styles to match your design
+  &::-webkit-scrollbar {
+    height: 0.5rem; // 8px converted to rem
+  }
+
+  &::-webkit-scrollbar-track {
+    background: lighten($color-gray-light, 10%);
+    border-radius: $radius-sm;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $color-gray-light;
+    border-radius: $radius-sm;
+    
+    &:hover {
+      background: darken($color-gray-light, 10%);
+    }
+  }
+}

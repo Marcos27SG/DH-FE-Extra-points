@@ -1,0 +1,32 @@
+<div class="kanban-column">
+  <div class="kanban-column__header">
+    <h2 class="kanban-column__title">{{ title }}</h2>
+    <span class="kanban-column__count">{{ tasks.length }}</span>
+  </div>
+
+  <div 
+    class="kanban-column__content"
+    cdkDropList
+    [cdkDropListData]="tasks"
+    [id]="columnId"
+    [cdkDropListConnectedTo]="cdkDropListConnectedTo"
+    (cdkDropListDropped)="onTaskDrop($event)"
+  >
+    @for (task of tasks; track task.id) {
+      <div cdkDrag>
+        <task-card 
+          [task]="task"
+          (taskCardClick)="onTaskClick($event)"
+        />
+      </div>
+    }
+  </div>
+
+  <button class="kanban-column__add-btn" (click)="onAddTask()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="12" y1="5" x2="12" y2="19" />
+      <line x1="5" y1="12" x2="19" y2="12" />
+    </svg>
+    Add Task
+  </button>
+</div>

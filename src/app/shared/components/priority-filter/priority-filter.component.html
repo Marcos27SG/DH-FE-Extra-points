@@ -1,0 +1,33 @@
+<div class="priority-filter">
+  <button 
+    class="priority-filter__btn"
+    [class.priority-filter__btn--active]="selectedPriority === 'all'"
+    (click)="onFilterChange('all')"
+  >
+    All
+  </button>
+  <button 
+    class="priority-filter__btn priority-filter__btn--high"
+    [class.priority-filter__btn--active]="selectedPriority === TaskPriority.HIGH"
+    (click)="onFilterChange(TaskPriority.HIGH)"
+  >
+    <span class="priority-filter__dot priority-filter__dot--high"></span>
+    High
+  </button>
+  <button 
+    class="priority-filter__btn priority-filter__btn--medium"
+    [class.priority-filter__btn--active]="selectedPriority === TaskPriority.MEDIUM"
+    (click)="onFilterChange(TaskPriority.MEDIUM)"
+  >
+    <span class="priority-filter__dot priority-filter__dot--medium"></span>
+    Medium
+  </button>
+  <button 
+    class="priority-filter__btn priority-filter__btn--low"
+    [class.priority-filter__btn--active]="selectedPriority === TaskPriority.LOW"
+    (click)="onFilterChange(TaskPriority.LOW)"
+  >
+    <span class="priority-filter__dot priority-filter__dot--low"></span>
+    Low
+  </button>
+</div>

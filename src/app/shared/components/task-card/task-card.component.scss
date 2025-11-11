@@ -1,0 +1,55 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles//mixins' as *;
+
+.task-card {
+  @include card($radius-md);
+  padding: $space-4;
+  margin-bottom: $space-3;
+  cursor: pointer;
+  border-left: 0.2rem solid transparent;
+  transition: $transition-base;
+
+  @include hover-lift;
+
+  &--high   { border-left-color: $color-danger; }
+  &--medium { border-left-color: $color-warning; }
+  &--low    { border-left-color: $color-primary; }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $space-3;
+  }
+
+  &__checkbox {
+    width: 1.125rem;
+    height: 1.125rem;
+    accent-color: $color-primary;
+  }
+
+  &__assignee {
+    @include flex-center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: $radius-sm;
+    background: $color-border;
+    font-size: 0.625rem;
+    font-weight: 600;
+    color: $color-muted;
+  }
+
+  &__title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: $color-text;
+    margin-bottom: $space-2;
+  }
+
+  &__description {
+    font-size: 0.8125rem;
+    color: $color-muted;
+    margin-bottom: $space-3;
+    line-height: 1.5;
+  }
+}

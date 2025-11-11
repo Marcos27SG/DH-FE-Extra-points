@@ -1,0 +1,34 @@
+@use './variables' as *;
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin card($radius: $radius-md, $shadow: $shadow-sm) {
+  background: $color-bg;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  transition: $transition-base;
+}
+
+@mixin hover-lift {
+  &:hover {
+    transform: translateY(-0.125rem);
+    box-shadow: $shadow-md;
+  }
+}
+
+@mixin scroll-light {
+  &::-webkit-scrollbar {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: $color-gray-light;
+    border-radius: $radius-sm;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: darken($color-gray-light, 10%);
+  }
+}
